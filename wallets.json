@@ -1,0 +1,36 @@
+{
+  "wallets": [
+    {
+      "address": "0xcdac0d6c6c59727a65f871236188350531885c43",
+      "label": "Coinbase Commerce"
+    },
+    {
+      "address": "0x3304e22ddaa22bcdc5fca2269b418046ae7b566a",
+      "label": "Coinbase Bridge"
+    },
+    {
+      "address": "0x49048044d57e1c92a77f79988d21fa8faf74e97e",
+      "label": "Base Bridge"
+    },
+    {
+      "address": "0x4200000000000000000000000000000000000006",
+      "label": "WETH Contract"
+    },
+    {
+      "address": "0x940181a94a35a4569e4529a3cdfb74e38fd98631",
+      "label": "Aerodrome Finance"
+    },
+    {
+      "address": "0xbbbbbbb520d69a9775e85b458c58c648259fad5f",
+      "label": "Morpho Blue"
+    },
+    {
+      "address": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+      "label": "Compound III"
+    },
+    {
+      "address": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+      "label": "USDbC Contract"
+    }
+  ]
+}

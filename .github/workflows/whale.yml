@@ -1,0 +1,49 @@
+name: Base Whale Tracker
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download seen transactions
+        continue-on-error: true
+        run: |
+          curl -H "Authorization: token ${{ secrets.GH_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3.raw" \
+            -o seen_txns.json \
+            "https://api.github.com/repos/${{ github.repository }}/contents/seen_txns.json?ref=data" || echo "[]" > seen_txns.json
+
+      - name: Run tracker
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          BASESCAN_API_KEY: ${{ secrets.BASESCAN_API_KEY }}
+        run: python tracker.py
+
+      - name: Save seen transactions
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout data || git checkout -b data
+          cp seen_txns.json . 2>/dev/null || true
+          git add seen_txns.json
+          git commit -m "Update seen transactions" || true
+          git push origin data || true
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
